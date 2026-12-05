@@ -1,0 +1,107 @@
+/* Fuentes, variables y estilos base */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/montserrat-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --primary: #181717;
+  --dark: #1e293b;
+  --dark-alt: #334155;
+  --light: #f1f5f9;
+  --light-alt: #e2e8f0;
+  --white: #ffffff;
+  /* Acento petróleo (sale del cian del logo): premios y datos importantes */
+  --accent: #0f6674;
+  --accent-soft: #e8f4f6;
+  --accent-line: #b5dae0;
+
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 20px 45px rgb(15 23 42 / 0.16);
+  --header-h: 80px;
+  --section-y: clamp(4rem, 8vw, 6.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--dark);
+  background: var(--white);
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-head);
+  line-height: 1.2;
+  color: var(--primary);
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.section--dark :focus-visible { outline-color: #93c5fd; }
+
+.container {
+  width: min(100% - 2.5rem, 1200px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--white);
+}
+.skip-link:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
